@@ -1,16 +1,32 @@
 <script setup>
 //Import and vars
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, inject } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
 import { useAppStore } from '../src/stores/app'
+import { updateI18nMessages } from '../src/i18n/index'
 import Fight from './views/Fight.vue';
+
 const appStore = useAppStore();
 const router = useRouter();
+const gameLoader = inject('gameLoader');
+
 appStore.setRouter(router);
 const isOpen = ref(false);
 const audioPlayer = ref(null);
 
-onMounted(() => {
+onMounted(async () => {
+  // Inicializar y cargar datos del juego
+  try {
+    const loaded = await gameLoader.loadAll();
+    if (loaded) {
+      // Actualizar i18n con los idiomas del juego
+      await updateI18nMessages(gameLoader);
+      console.log('Game initialized successfully');
+    }
+  } catch (error) {
+    console.error('Error initializing game:', error);
+  }
+
   window.addEventListener("resize", handleOrientationChange);
   handleOrientationChange();
 });

@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
 import { useLocalizeText } from "../composables/localization";
-import heroesData from "../data/heroes.json";
-import enemiesData from "../data/enemies.json";
+import { getGameLoader } from "../utils/gameLoader";
 
 const initialState = {
   loading: false,
@@ -45,6 +44,10 @@ export const useFightStore = defineStore({
       if (this.heroes.length === 3) {
         return false;
       }
+      const gameLoader = getGameLoader();
+      const heroesData = gameLoader.getHeroes();
+      const enemiesData = gameLoader.getEnemies();
+      
       this.heroes = heroesData;
       const numEnemies = Math.floor(Math.random() * 3) + 1;
       const enemies = [];
@@ -59,6 +62,9 @@ export const useFightStore = defineStore({
     },
     // Reset enemies values
     resetEnemy() {
+      const gameLoader = getGameLoader();
+      const enemiesData = gameLoader.getEnemies();
+      
       this.enemies = [];
       const enemiesAvailable = [...enemiesData];
       let numEnemies = Math.floor(Math.random() * 3) + 1;

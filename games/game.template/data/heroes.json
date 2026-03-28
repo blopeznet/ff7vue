@@ -1,0 +1,171 @@
+/**
+ * Estructura de Héroe - TEMPLATE
+ * 
+ * INSTRUCCIONES:
+ * - Cada héroe representa un personaje jugable
+ * - "fileName" es el ID único y debe corresponder con los sprites
+ * - "actions" define qué puede hacer el héroe en combate
+ * - pm (puntos de magia) se usa para habilidades especiales
+ */
+
+[
+  {
+    // Información básica
+    "name": "Hero One",           // Nombre visible
+    "level": 1,                   // Nivel actual
+    
+    // Estadísticas de vida
+    "pg": 100,                    // Vida actual (PG = Puntos de Golpe)
+    "pgMax": 100,                 // Vida máxima
+    
+    // Estadísticas de magia
+    "pm": 50,                     // Magia actual (PM = Puntos de Magia)
+    "pmMax": 50,                  // Magia máxima
+    
+    // Atributos de combate
+    "type": "warrior",            // Tipo: 'warrior', 'magician', 'god'
+    "damage": 1,                  // Daño base
+    
+    // Estados
+    "isAvailable": true,          // Disponible al iniciar juego
+    "isDead": false,              // Muerto o no
+    "isEnemy": false,             // Es enemigo (siempre false para héroes)
+    "hasAttacked": false,         // Ya atacó en este turno
+    
+    // Identificador único para sprites
+    "fileName": "hero-one",       // Corresponde a: public/games/[gameId]/assets/sprites/heroes/hero-one-*.png
+    
+    // Acciones disponibles en combate
+    "actions": [
+      {
+        "name": "attack",         // Nombre de la acción
+        "enabled": true,          // Habilitada
+        "pmPrice": 0,             // Costo en PM (0 = gratis)
+        "fileName": "attack"      // Identificador único
+        // "minDamage" y "maxDamage" se calculan automáticamente
+      },
+      {
+        "name": "magic",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "magic",
+        "magics": [        // Magias disponibles
+          {
+            "name": "Fireball",
+            "enabled": true,
+            "fileName": "fireball"
+            // "minDamage", "maxDamage", "pmPrice" se calculan automáticamente
+          },
+          {
+            "name": "Healing",
+            "enabled": true,
+            "fileName": "healing"
+          }
+        ]
+      },
+      {
+        "name": "leave",   // Opción para huir del combate
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "exit"
+      }
+    ]
+  },
+  
+  {
+    "name": "Hero Two",
+    "level": 1,
+    "pg": 80,
+    "pgMax": 80,
+    "pm": 80,
+    "pmMax": 80,
+    "type": "magician",           // Mago: alto PM, bajo HP
+    "damage": 1,
+    "isAvailable": true,
+    "isDead": false,
+    "isEnemy": false,
+    "hasAttacked": false,
+    "fileName": "hero-two",
+    "actions": [
+      {
+        "name": "attack",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "attack"
+      },
+      {
+        "name": "magic",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "magic",
+        "magics": [
+          {
+            "name": "Thunder",
+            "enabled": true,
+            "fileName": "thunder"
+          },
+          {
+            "name": "Ice",
+            "enabled": true,
+            "fileName": "ice"
+          }
+        ]
+      },
+      {
+        "name": "summon",          // Invocación (daño muy alto)
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "summon"
+      },
+      {
+        "name": "leave",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "exit"
+      }
+    ]
+  },
+  
+  {
+    "name": "Hero Three",
+    "level": 1,
+    "pg": 120,                    // Alto HP
+    "pgMax": 120,
+    "pm": 30,                     // Poco PM
+    "pmMax": 30,
+    "type": "warrior",            // Guerrero: alto HP, bajo PM
+    "damage": 2,
+    "isAvailable": true,
+    "isDead": false,
+    "isEnemy": false,
+    "hasAttacked": false,
+    "fileName": "hero-three",
+    "actions": [
+      {
+        "name": "attack",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "attack"
+      },
+      {
+        "name": "magic",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "magic",
+        "magics": [
+          {
+            "name": "Power Up",
+            "enabled": true,
+            "fileName": "powerup"
+          }
+        ]
+      },
+      {
+        "name": "leave",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "exit"
+      }
+    ]
+  }
+]

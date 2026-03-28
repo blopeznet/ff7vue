@@ -1,0 +1,143 @@
+/**
+ * Estructura de Enemigo - TEMPLATE
+ * 
+ * INSTRUCCIONES:
+ * - Cada enemigo en combate se selecciona aleatoriamente de este array
+ * - Los enemigos se crean como copias independientes (no estado compartido)
+ * - "type" siempre debe ser "enemy"
+ * - Los enemigos generalmente solo tienen acción "attack"
+ * - "enemyImage" es el archivo GIF que se muestra en combate
+ */
+
+[
+  {
+    // Información básica
+    "name": "Goblin",             // Nombre que aparece en combate
+    "level": 5,                   // Nivel del enemigo
+    
+    // Estadísticas
+    "pg": 50,                     // Vida actual
+    "pgMax": 50,                  // Vida máxima
+    "pm": 10,
+    "pmMax": 10,
+    
+    // Atributos de combate
+    "type": "enemy",              // Siempre "enemy" para enemigos
+    "damage": 2,                  // Daño base
+    
+    // Estados
+    "isAvailable": false,         // Los enemigos inician indisponibles
+    "isDead": false,
+    "isEnemy": true,
+    "hasAttacked": false,
+    
+    // Imagen que se muestra en combate
+    "enemyImage": "goblin.gif",   // Corresponde a: public/games/[gameId]/assets/sprites/enemies/goblin.gif
+    
+    // Acciones en combate
+    "actions": [
+      {
+        "name": "attack",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "attack"
+      }
+    ]
+  },
+  
+  {
+    "name": "Orc",
+    "level": 8,
+    "pg": 80,
+    "pgMax": 80,
+    "pm": 15,
+    "pmMax": 15,
+    "type": "enemy",
+    "damage": 3,                  // Daño más alto
+    "isAvailable": false,
+    "isDead": false,
+    "isEnemy": true,
+    "hasAttacked": false,
+    "enemyImage": "orc.gif",
+    "actions": [
+      {
+        "name": "attack",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "attack"
+      }
+    ]
+  },
+  
+  {
+    "name": "Dragon",             // Enemigo más fuerte
+    "level": 15,
+    "pg": 200,
+    "pgMax": 200,
+    "pm": 50,
+    "pmMax": 50,
+    "type": "enemy",
+    "damage": 5,                  // Daño muy alto
+    "isAvailable": false,
+    "isDead": false,
+    "isEnemy": true,
+    "hasAttacked": false,
+    "enemyImage": "dragon.gif",
+    "actions": [
+      {
+        "name": "attack",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "attack"
+      }
+    ]
+  },
+  
+  {
+    "name": "Skeleton",
+    "level": 6,
+    "pg": 60,
+    "pgMax": 60,
+    "pm": 20,
+    "pmMax": 20,
+    "type": "enemy",
+    "damage": 2,
+    "isAvailable": false,
+    "isDead": false,
+    "isEnemy": true,
+    "hasAttacked": false,
+    "enemyImage": "skeleton.gif",
+    "actions": [
+      {
+        "name": "attack",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "attack"
+      }
+    ]
+  },
+  
+  {
+    "name": "Zombie",
+    "level": 7,
+    "pg": 70,
+    "pgMax": 70,
+    "pm": 0,
+    "pmMax": 0,
+    "type": "enemy",
+    "damage": 2,
+    "isAvailable": false,
+    "isDead": false,
+    "isEnemy": true,
+    "hasAttacked": false,
+    "enemyImage": "zombie.gif",
+    "actions": [
+      {
+        "name": "attack",
+        "enabled": true,
+        "pmPrice": 0,
+        "fileName": "attack"
+      }
+    ]
+  }
+]
